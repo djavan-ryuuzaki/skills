@@ -1,1 +1,72 @@
-# skills
+# Biblioteca pessoal de skills
+
+Skills em português para agentes de IA que seguem o padrão [Agent Skills](https://agentskills.io/specification). Cada skill é uma pasta com `SKILL.md` e, quando necessário, referências próprias.
+
+## Instalação pela linha de comando
+
+Com Node.js e `npx` disponíveis, use a [CLI `skills`](https://github.com/vercel-labs/skills/blob/main/docs/commands.md). Os comandos de instalação abaixo usam Codex e escopo global. Para instalar só no projeto atual, remova `--global` e execute na raiz do projeto. Para outro agente compatível, mude o valor de `--agent`.
+
+**Ver o catálogo**
+
+```sh
+npx --yes skills add djavan-ryuuzaki/skills --list
+```
+
+**Instalar toda a biblioteca no Codex**
+
+```sh
+npx --yes skills add djavan-ryuuzaki/skills --skill '*' --agent codex --global --yes
+```
+
+**Instalar apenas o conjunto de padrões de projeto**
+
+```sh
+npx --yes skills add djavan-ryuuzaki/skills --skill padroes-projeto 'padroes-projeto-*' --agent codex --global --yes
+```
+
+**Escolher skills específicas**, por exemplo a geral e a de Python, no projeto atual
+
+```sh
+npx --yes skills add djavan-ryuuzaki/skills --skill padroes-projeto padroes-projeto-python --agent codex --yes
+```
+
+Para testar a biblioteca a partir de um clone local, substitua `djavan-ryuuzaki/skills` pelo caminho do clone. No Prompt de Comando do Windows (`cmd.exe`), use aspas duplas nos curingas.
+
+## Instalação por um agente de IA
+
+Copie um pedido e ajuste o agente, o escopo e a seleção conforme necessário.
+
+> Instale todas as skills de https://github.com/djavan-ryuuzaki/skills no Codex, no meu perfil de usuário. Use as instruções do README e me diga quais skills foram instaladas.
+
+> Instale o conjunto de padrões de projeto de https://github.com/djavan-ryuuzaki/skills no Codex, apenas neste projeto. Use a CLI indicada no README e confirme os nomes instalados.
+
+> Instale apenas `padroes-projeto-java` de https://github.com/djavan-ryuuzaki/skills no meu agente, apenas neste projeto.
+
+Se o agente tiver um instalador nativo para repositórios GitHub, as pastas abaixo fornecem os caminhos de cada skill. No Codex, o `skill-installer` aceita vários caminhos em uma única chamada.
+
+## Catálogo
+
+| Skill | Uso |
+| --- | --- |
+| [`padroes-projeto`](skills/software/padroes-de-projeto/padroes-projeto/SKILL.md) | Escolher e justificar padrões, com um catálogo por problema e critérios de validação. Útil quando a linguagem ainda está em aberto. |
+| [`padroes-projeto-javascript-typescript`](skills/software/padroes-de-projeto/padroes-projeto-javascript-typescript/SKILL.md) | Tipos estruturais, funções, módulos, estados discriminados e integração com frameworks. |
+| [`padroes-projeto-python`](skills/software/padroes-de-projeto/padroes-projeto-python/SKILL.md) | Funções, `Protocol`, dispatch por tipo e gerenciamento de recursos. |
+| [`padroes-projeto-java`](skills/software/padroes-de-projeto/padroes-projeto-java/SKILL.md) | Interfaces funcionais, estratégias, composição e descoberta de provedores. |
+| [`padroes-projeto-csharp`](skills/software/padroes-de-projeto/padroes-projeto-csharp/SKILL.md) | Delegates, políticas, injeção de dependências e ciclos de vida no .NET. |
+| [`padroes-projeto-go`](skills/software/padroes-de-projeto/padroes-projeto-go/SKILL.md) | Interfaces pequenas, composição, adaptadores e opções de construção. |
+| [`padroes-projeto-rust`](skills/software/padroes-de-projeto/padroes-projeto-rust/SKILL.md) | Enums, traits, despacho estático e dinâmico, ownership e transições de estado. |
+
+Cada skill funciona de forma independente. Em uma análise que envolva mais de uma linguagem, combine a geral com os guias relevantes. Você pode usar este pedido no Codex.
+
+> Use `$padroes-projeto-csharp` para projetar a seleção de transportadoras neste serviço .NET. Compare uma função simples com Strategy e explique onde configurar as implementações e como testar o comportamento.
+
+## Organização da biblioteca
+
+O caminho segue `skills/<área>/<categoria>/<nome-da-skill>/SKILL.md`. O nome da pasta final é o nome de instalação e deve ser único no repositório. Skills de um mesmo conjunto podem compartilhar um prefixo, como `padroes-projeto-`, para permitir seleção por curinga.
+
+| Área | Categorias sugeridas |
+| --- | --- |
+| `software` | `padroes-de-projeto`, `qa`, `banco-de-dados`, `revisao-de-codigo`, `git-flow` |
+| `design` | `criacao-de-imagens`, `criacao-de-videos`, `design-de-interface` |
+
+Crie a pasta de uma categoria quando ela receber a primeira skill. Mantenha em cada pasta tudo que o agente precisa para usar a skill após a instalação. Use `references/` para material que só precisa ser lido em certos cenários e inclua o caminho a partir do `SKILL.md`. Ao adicionar uma skill, atualize o catálogo e confira se `npx --yes skills add . --list` encontra o novo nome.
