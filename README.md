@@ -30,6 +30,12 @@ npx --yes skills add djavan-ryuuzaki/skills --skill padroes-projeto 'padroes-pro
 npx --yes skills add djavan-ryuuzaki/skills --skill padroes-projeto padroes-projeto-python --agent codex --yes
 ```
 
+**Instalar o conjunto de PHP** no projeto atual
+
+```sh
+npx --yes skills add djavan-ryuuzaki/skills --skill padroes-projeto-php 'padroes-projeto-php-*' --agent codex --yes
+```
+
 Para testar a biblioteca a partir de um clone local, substitua `djavan-ryuuzaki/skills` pelo caminho do clone. No Prompt de Comando do Windows (`cmd.exe`), use aspas duplas nos curingas.
 
 ## Instalação por um agente de IA
@@ -51,6 +57,9 @@ Se o agente tiver um instalador nativo para repositórios GitHub, as pastas abai
 | [`padroes-projeto`](skills/software/padroes-de-projeto/padroes-projeto/SKILL.md) | Escolher e justificar padrões, com um catálogo por problema e critérios de validação. Útil quando a linguagem ainda está em aberto. |
 | [`padroes-projeto-javascript-typescript`](skills/software/padroes-de-projeto/padroes-projeto-javascript-typescript/SKILL.md) | Tipos estruturais, funções, módulos, estados discriminados e integração com frameworks. |
 | [`padroes-projeto-python`](skills/software/padroes-de-projeto/padroes-projeto-python/SKILL.md) | Funções, `Protocol`, dispatch por tipo e gerenciamento de recursos. |
+| [`padroes-projeto-php`](skills/software/padroes-de-projeto/padroes-projeto-php/SKILL.md) | Padrões em PHP sem depender de framework, com exemplos executáveis de Strategy e transições de estado. |
+| [`padroes-projeto-php-laravel`](skills/software/padroes-de-projeto/padroes-projeto-php-laravel/SKILL.md) | Composição no Laravel, bindings contextuais, ciclos de vida em workers e fronteiras com Eloquent. |
+| [`padroes-projeto-php-symfony`](skills/software/padroes-de-projeto/padroes-projeto-php-symfony/SKILL.md) | Composição no Symfony, aliases de autowiring, serviços com tags, decorators e handlers do Messenger. |
 | [`padroes-projeto-java`](skills/software/padroes-de-projeto/padroes-projeto-java/SKILL.md) | Interfaces funcionais, estratégias, composição e descoberta de provedores. |
 | [`padroes-projeto-csharp`](skills/software/padroes-de-projeto/padroes-projeto-csharp/SKILL.md) | Delegates, políticas, injeção de dependências e ciclos de vida no .NET. |
 | [`padroes-projeto-go`](skills/software/padroes-de-projeto/padroes-projeto-go/SKILL.md) | Interfaces pequenas, composição, adaptadores e opções de construção. |
