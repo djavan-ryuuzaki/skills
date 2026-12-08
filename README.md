@@ -42,6 +42,12 @@ npx --yes skills add djavan-ryuuzaki/skills --skill padroes-projeto-php 'padroes
 npx --yes skills add djavan-ryuuzaki/skills --skill orquestracao-agentes 'orquestracao-agentes-*' --agent codex --yes
 ```
 
+**Instalar o conjunto de prompts para mídia** no projeto atual
+
+```sh
+npx --yes skills add djavan-ryuuzaki/skills --skill 'prompts-midia-*' --agent codex --yes
+```
+
 Para testar a biblioteca a partir de um clone local, substitua `djavan-ryuuzaki/skills` pelo caminho do clone. No Prompt de Comando do Windows (`cmd.exe`), use aspas duplas nos curingas.
 
 ## Instalação por um agente de IA
@@ -92,6 +98,18 @@ Os [exemplos por domínio](skills/ia/orquestracao-de-agentes/orquestracao-agente
 
 Se usar um instalador que recebe caminhos no repositório, a pasta do conjunto fica em `skills/ia/orquestracao-de-agentes`. Para instalação por nome, use os identificadores do catálogo.
 
+### Prompts para mídia
+
+| Skill | Modelos |
+| --- | --- |
+| [`prompts-midia-imagem`](skills/ia/prompts-para-midia/prompts-midia-imagem/SKILL.md) | Qwen-Image-2.1, Krea 2 e Ming Image. |
+| [`prompts-midia-video`](skills/ia/prompts-para-midia/prompts-midia-video/SKILL.md) | LTX, Wan e MiniMax H3. |
+| [`prompts-midia-musica`](skills/ia/prompts-para-midia/prompts-midia-musica/SKILL.md) | Stable Audio 3 e YuE2. |
+
+Cada skill transforma um briefing em entradas compatíveis com o modelo. As referências cobrem geração, edição, sintaxe, arquivos e parâmetros por versão ou interface. A direção criativa, a escolha de estilo, o roteiro, a composição visual e a composição musical vêm do briefing ou das skills próprias para esses trabalhos.
+
+> Use `$prompts-midia-video` para adaptar este briefing ao LTX 2.5 e ao MiniMax H3. Preserve as falas e as decisões do roteiro. Separe o texto para colar das referências e dos parâmetros do workflow.
+
 ## Organização da biblioteca
 
 O caminho segue `skills/<área>/<categoria>/<nome-da-skill>/SKILL.md`. O nome da pasta final é o nome de instalação e deve ser único no repositório. Skills de um mesmo conjunto podem compartilhar um prefixo, como `padroes-projeto-`, para permitir seleção por curinga.
@@ -100,6 +118,6 @@ O caminho segue `skills/<área>/<categoria>/<nome-da-skill>/SKILL.md`. O nome da
 | --- | --- |
 | `software` | `padroes-de-projeto`, `qa`, `banco-de-dados`, `revisao-de-codigo`, `git-flow` |
 | `design` | `criacao-de-imagens`, `criacao-de-videos`, `design-de-interface` |
-| `ia` | `orquestracao-de-agentes` |
+| `ia` | `orquestracao-de-agentes`, `prompts-para-midia` |
 
 Crie a pasta de uma categoria quando ela receber a primeira skill. Mantenha em cada pasta tudo que o agente precisa para usar a skill após a instalação. Use `references/` para material que só precisa ser lido em certos cenários e inclua o caminho a partir do `SKILL.md`. Ao adicionar uma skill, atualize o catálogo e confira se `npx --yes skills add . --list` encontra o novo nome.
