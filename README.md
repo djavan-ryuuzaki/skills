@@ -79,16 +79,18 @@ Cada skill funciona de forma independente. Em uma análise que envolva mais de u
 
 | Skill | Uso |
 | --- | --- |
-| [`orquestracao-agentes`](skills/software/orquestracao-de-agentes/orquestracao-agentes/SKILL.md) | Escolher a topologia e combinar padrões de acordo com dependências, verificabilidade e orçamento. |
-| [`orquestracao-agentes-delegacao`](skills/software/orquestracao-de-agentes/orquestracao-agentes-delegacao/SKILL.md) | Dividir frentes, repassar requisitos literalmente, definir contratos e integrar trabalho paralelo. |
-| [`orquestracao-agentes-verificacao`](skills/software/orquestracao-de-agentes/orquestracao-agentes-verificacao/SKILL.md) | Separar implementação e verificação e conduzir inspeções independentes por cenário. |
-| [`orquestracao-agentes-amostragem`](skills/software/orquestracao-de-agentes/orquestracao-agentes-amostragem/SKILL.md) | Gerar alternativas para a mesma tarefa e fazer best-of-N com critérios objetivos. |
-| [`orquestracao-agentes-conselho`](skills/software/orquestracao-de-agentes/orquestracao-agentes-conselho/SKILL.md) | Organizar propostas independentes, painéis de avaliação, debate limitado e síntese. |
-| [`orquestracao-agentes-avaliacao`](skills/software/orquestracao-de-agentes/orquestracao-agentes-avaliacao/SKILL.md) | Comparar fluxos com um agente único e diagnosticar falhas a partir dos registros da execução. |
+| [`orquestracao-agentes`](skills/ia/orquestracao-de-agentes/orquestracao-agentes/SKILL.md) | Escolher um fluxo de pesquisa, análise, produção ou operação de acordo com as dependências, o que pode ser verificado e o orçamento. |
+| [`orquestracao-agentes-delegacao`](skills/ia/orquestracao-de-agentes/orquestracao-agentes-delegacao/SKILL.md) | Dividir frentes, repassar requisitos literalmente, definir contratos e integrar trabalho paralelo. |
+| [`orquestracao-agentes-verificacao`](skills/ia/orquestracao-de-agentes/orquestracao-agentes-verificacao/SKILL.md) | Separar produção e verificação, inspecionar por cenário e confirmar efeitos no destino. |
+| [`orquestracao-agentes-amostragem`](skills/ia/orquestracao-de-agentes/orquestracao-agentes-amostragem/SKILL.md) | Gerar alternativas para a mesma tarefa e fazer best-of-N com critérios verificáveis. |
+| [`orquestracao-agentes-conselho`](skills/ia/orquestracao-de-agentes/orquestracao-agentes-conselho/SKILL.md) | Organizar propostas independentes, painéis de avaliação, debate limitado e síntese. |
+| [`orquestracao-agentes-avaliacao`](skills/ia/orquestracao-de-agentes/orquestracao-agentes-avaliacao/SKILL.md) | Comparar fluxos com uma linha de base e diagnosticar falhas a partir dos registros da execução. |
 
-> Use `$orquestracao-agentes` para decidir como conduzir esta refatoração. Identifique o que pode rodar em paralelo, onde há contratos compartilhados e como verificar a integração.
+> Use `$orquestracao-agentes` para organizar uma comparação de políticas de três municípios. Identifique quais pesquisas podem rodar em paralelo e como verificar se os indicadores e as fontes permitem comparar os resultados.
 
-A [síntese da palestra e dos estudos](skills/software/orquestracao-de-agentes/orquestracao-agentes/references/evidencias.md) relaciona os sete padrões do vídeo às skills e registra os limites de cada estudo.
+Os [exemplos por domínio](skills/ia/orquestracao-de-agentes/orquestracao-agentes/references/fluxos.md) cobrem pesquisa, planilhas, produção editorial, operações e software. A [síntese da palestra e dos estudos](skills/ia/orquestracao-de-agentes/orquestracao-agentes/references/evidencias.md) relaciona os padrões às evidências e aos limites de aplicação.
+
+Se usar um instalador que recebe caminhos no repositório, a pasta do conjunto fica em `skills/ia/orquestracao-de-agentes`. Para instalação por nome, use os identificadores do catálogo.
 
 ## Organização da biblioteca
 
@@ -96,7 +98,8 @@ O caminho segue `skills/<área>/<categoria>/<nome-da-skill>/SKILL.md`. O nome da
 
 | Área | Categorias sugeridas |
 | --- | --- |
-| `software` | `padroes-de-projeto`, `orquestracao-de-agentes`, `qa`, `banco-de-dados`, `revisao-de-codigo`, `git-flow` |
+| `software` | `padroes-de-projeto`, `qa`, `banco-de-dados`, `revisao-de-codigo`, `git-flow` |
 | `design` | `criacao-de-imagens`, `criacao-de-videos`, `design-de-interface` |
+| `ia` | `orquestracao-de-agentes` |
 
 Crie a pasta de uma categoria quando ela receber a primeira skill. Mantenha em cada pasta tudo que o agente precisa para usar a skill após a instalação. Use `references/` para material que só precisa ser lido em certos cenários e inclua o caminho a partir do `SKILL.md`. Ao adicionar uma skill, atualize o catálogo e confira se `npx --yes skills add . --list` encontra o novo nome.
