@@ -48,6 +48,12 @@ npx --yes skills add djavan-ryuuzaki/skills --skill orquestracao-agentes 'orques
 npx --yes skills add djavan-ryuuzaki/skills --skill 'prompts-midia-*' --agent codex --yes
 ```
 
+**Instalar o conjunto de engenharia de software** no projeto atual
+
+```sh
+npx --yes skills add djavan-ryuuzaki/skills --skill engenharia-software 'engenharia-software-*' --agent codex --yes
+```
+
 Para testar a biblioteca a partir de um clone local, substitua `djavan-ryuuzaki/skills` pelo caminho do clone. No Prompt de Comando do Windows (`cmd.exe`), use aspas duplas nos curingas.
 
 ## Instalação por um agente de IA
@@ -80,6 +86,21 @@ Se o agente tiver um instalador nativo para repositórios GitHub, as pastas abai
 Cada skill funciona de forma independente. Em uma análise que envolva mais de uma linguagem, combine a geral com os guias relevantes. Você pode usar este pedido no Codex.
 
 > Use `$padroes-projeto-csharp` para projetar a seleção de transportadoras neste serviço .NET. Compare uma função simples com Strategy e explique onde configurar as implementações e como testar o comportamento.
+
+### Engenharia de software
+
+| Skill | Uso |
+| --- | --- |
+| [`engenharia-software`](skills/software/engenharia-de-software/engenharia-software/SKILL.md) | Analisar um problema ou uma mudança, escolher os artefatos e manter a rastreabilidade entre eles. |
+| [`engenharia-software-requisitos`](skills/software/engenharia-de-software/engenharia-software-requisitos/SKILL.md) | Levantar requisitos, regras, requisitos de qualidade e cenários de aceitação. |
+| [`engenharia-software-arquitetura`](skills/software/engenharia-de-software/engenharia-software-arquitetura/SKILL.md) | Projetar ou descrever arquitetura, comparar alternativas e registrar decisões em ADRs. |
+| [`engenharia-software-diagramas`](skills/software/engenharia-de-software/engenharia-software-diagramas/SKILL.md) | Escolher a vista e criar diagramas de contexto, contêineres, sequência, dados, estados ou implantação. |
+| [`engenharia-software-contratos`](skills/software/engenharia-de-software/engenharia-software-contratos/SKILL.md) | Especificar APIs, eventos e dados com exemplos, compatibilidade e critérios de validação. |
+| [`engenharia-software-documentacao`](skills/software/engenharia-de-software/engenharia-software-documentacao/SKILL.md) | Escrever documentação para usuários, desenvolvedores e operadores, incluindo guias e runbooks. |
+
+> Use `$engenharia-software` para analisar a inscrição em turmas com limite de vagas. Entregue os requisitos e critérios de aceite, um diagrama de sequência e as decisões de arquitetura que precisam ser tomadas. Marque quais informações ainda dependem de confirmação.
+
+As skills podem ser instaladas separadamente. O [exemplo integrado](skills/software/engenharia-de-software/engenharia-software/references/exemplo-integrado.md) mostra como relacionar requisitos, decisões, diagramas, contratos, documentação e testes.
 
 ### Orquestração de agentes
 
@@ -116,7 +137,7 @@ O caminho segue `skills/<área>/<categoria>/<nome-da-skill>/SKILL.md`. O nome da
 
 | Área | Categorias sugeridas |
 | --- | --- |
-| `software` | `padroes-de-projeto`, `qa`, `banco-de-dados`, `revisao-de-codigo`, `git-flow` |
+| `software` | `engenharia-de-software`, `padroes-de-projeto`, `qa`, `banco-de-dados`, `revisao-de-codigo`, `git-flow` |
 | `design` | `criacao-de-imagens`, `criacao-de-videos`, `design-de-interface` |
 | `ia` | `orquestracao-de-agentes`, `prompts-para-midia` |
 
